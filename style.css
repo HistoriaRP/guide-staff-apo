@@ -251,3 +251,4 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .om-classe.copie::after { content: " copié"; font-family: var(--corps); }
 .om-mod { font-size: 14.5px; color: var(--texte-2); text-decoration: none; border-bottom: 1px solid var(--trait-fort); justify-self: start; }
 @media (max-width: 640px) { .om-res li { grid-template-columns: 1fr; } }
+.art section.mod .fiche dd { overflow-wrap: anywhere; }
