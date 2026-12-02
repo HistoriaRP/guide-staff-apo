@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Manuel du staff · Requiem Apocalypse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0e'/%3E%3Cpath d='M9 6h9a7 7 0 0 1 2 13.7L25 26h-5l-4.4-6H14v6H9z M14 10.5v5h4a2.5 2.5 0 0 0 0-5z' fill='%23c41e24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="entree" class="entree" hidden>
+  <div class="entree-bloc">
+    <p class="entree-sur">Requiem · Apocalypse</p>
+    <h1 class="entree-titre">Manuel du staff</h1>
+    <p class="entree-texte">Accès réservé à l'équipe. Entre le code personnel que t'a donné Enzo.</p>
+    <form id="form-code" autocomplete="off">
+      <label for="code" class="lbl">Code personnel</label>
+      <input id="code" name="code" inputmode="text" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" required>
+      <label class="case"><input type="checkbox" id="garder"> Rester connecté sur cet appareil</label>
+      <button type="submit" class="btn">Entrer</button>
+      <p id="erreur" class="erreur" role="alert"></p>
+    </form>
+  </div>
+  <p class="entree-pied">Contenu chiffré. Chaque image porte le nom de la personne qui la regarde.</p>
+</div>
+
+<div id="appli" class="appli" hidden>
+  <header class="haut">
+    <button id="btn-menu" class="btn-menu" aria-label="Ouvrir le sommaire" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a href="#/" class="marque"><b>Requiem</b> Apocalypse <span>Manuel du staff</span></a>
+    <div class="recherche"><input id="cherche" type="search" placeholder="Chercher une fonction, un objet, une commande" aria-label="Chercher"></div>
+    <div class="qui"><span id="qui-nom"></span><button id="btn-sortir" class="lien">Se déconnecter</button></div>
+  </header>
+  <nav id="sommaire" class="sommaire" aria-label="Sommaire"></nav>
+  <main id="page" class="page" tabindex="-1"></main>
+</div>
+
+<div id="loupe" class="loupe" hidden><canvas></canvas><p></p><button class="loupe-fermer" aria-label="Fermer">Fermer</button></div>
+<noscript><p style="padding:2rem;color:#ddd">Ce manuel a besoin de JavaScript.</p></noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>
