@@ -124,7 +124,7 @@ function dessinerSommaire(filtre = "") {
   const nav = $("#sommaire");
   const f = filtre.trim().toLowerCase();
   const garde = (x) => !f || (x.titre + " " + x.resume + " " + x.mots).toLowerCase().includes(f);
-  let html = `<a class="som-accueil" href="#/">Accueil</a>`;
+  let html = `<a class="som-accueil" href="#/">Accueil</a><a class="som-accueil som-jeux" href="#/mini-jeux">Mini-jeux à essayer</a>`;
   for (const fam of famillesDe()) {
     const sec = fam.sections.filter(garde);
     if (!sec.length) continue;
@@ -140,6 +140,7 @@ function dessinerSommaire(filtre = "") {
 function surligner() {
   const id = location.hash.replace(/^#\/?/, "");
   for (const a of document.querySelectorAll("#sommaire a[data-id]")) a.classList.toggle("actif", a.dataset.id === id);
+  $("#lien-jeux")?.classList.toggle("actif", id === "mini-jeux"); // absent si l'ancienne page est encore en cache
 }
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -165,6 +166,7 @@ async function route() {
   surligner();
   const page = $("#page");
   if (!id) return accueil(page);
+  if (id === "mini-jeux") return miniJeux(page);
   const sec = S.sections.find((x) => x.id === id);
   if (!sec) { page.innerHTML = `<div class="col"><h1 class="t1">Page introuvable</h1><p>Cette page n'existe pas ou ne fait pas partie de tes rôles.</p><p><a href="#/">Retour à l'accueil</a></p></div>`; return; }
   page.innerHTML = `<div class="col"><p class="chargement">Ouverture…</p></div>`;
@@ -187,6 +189,20 @@ async function route() {
   } catch (err) {
     page.innerHTML = `<div class="col"><h1 class="t1">Erreur</h1><p>Cette page n'a pas pu être ouverte : ${esc(err.message)}.</p></div>`;
   }
+}
+
+// Toutes les pages qui ont un simulateur (mini-jeux et menus à essayer), par famille
+function miniJeux(page) {
+  const fams = famillesDe().map((f) => ({ ...f, sections: f.sections.filter((x) => x.sim) })).filter((f) => f.sections.length);
+  const n = fams.reduce((t, f) => t + f.sections.length, 0);
+  page.innerHTML = `<div class="col accueil">
+    <p class="fil">Manuel du staff</p>
+    <h1 class="t1">Mini-jeux à essayer</h1>
+    <p class="chapo">${n} page${n > 1 ? "s" : ""} avec un simulateur : les mini-jeux et les menus du serveur, reproduits avec les vrais écrans du jeu. Tout se joue ici, rien n'est envoyé au serveur.</p>
+    ${fams.map((f) => `<section class="bloc-fam"><h2 class="t2">${esc(f.titre)}</h2><ol class="liste-sec">${f.sections.map((x) =>
+      `<li><a href="#/${x.id}" class="${lus.has(x.id) ? "lu" : ""}"><b>${esc(x.titre)}</b>${x.resume ? `<span>${esc(x.resume)}</span>` : ""}<i class="pastille">essai</i></a></li>`).join("")}</ol></section>`).join("")}
+  </div>`;
+  scrollTo(0, 0);
 }
 
 function accueil(page) {
