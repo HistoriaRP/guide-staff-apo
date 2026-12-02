@@ -137,8 +137,11 @@ function dessinerSommaire(filtre = "") {
   surligner();
 }
 
+const hashId = () => location.hash.replace(/^#\/?/, "").split("~")[0];
+const hashAncre = () => decodeURIComponent(location.hash.split("~")[1] || "");
+
 function surligner() {
-  const id = location.hash.replace(/^#\/?/, "");
+  const id = hashId();
   for (const a of document.querySelectorAll("#sommaire a[data-id]")) a.classList.toggle("actif", a.dataset.id === id);
   $("#lien-jeux")?.classList.toggle("actif", id === "mini-jeux"); // absent si l'ancienne page est encore en cache
 }
@@ -159,11 +162,20 @@ $("#sommaire").addEventListener("click", (e) => { if (e.target.closest("a")) bas
 addEventListener("hashchange", () => S && route());
 
 let arretSim = [];
+let pageOuverte = "";
+function allerAncre() {
+  const an = hashAncre();
+  const el = an && document.getElementById(an);
+  if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("cible"); setTimeout(() => el.classList.remove("cible"), 1600); }
+}
 async function route() {
+  const id = hashId();
+  surligner();
+  // même page, autre ancre : défiler sans recharger (les simulateurs restent ouverts)
+  if (id && id === pageOuverte && document.querySelector("#page article")) return allerAncre();
+  pageOuverte = "";
   arretSim.forEach((f) => { try { f(); } catch { /* simulateur déjà arrêté */ } });
   arretSim = [];
-  const id = location.hash.replace(/^#\/?/, "");
-  surligner();
   const page = $("#page");
   if (!id) return accueil(page);
   if (id === "mini-jeux") return miniJeux(page);
@@ -172,7 +184,7 @@ async function route() {
   page.innerHTML = `<div class="col"><p class="chargement">Ouverture…</p></div>`;
   try {
     const { html, a, s } = JSON.parse(dec.decode(await fichier(sec)));
-    if (location.hash.replace(/^#\/?/, "") !== id) return;
+    if (hashId() !== id) return;
     const fam = S.familles.find(([f]) => f === sec.famille);
     const voisins = S.sections.filter((x) => x.famille === sec.famille);
     const i = voisins.indexOf(sec);
@@ -180,10 +192,12 @@ async function route() {
       <nav class="suite">${i > 0 ? `<a href="#/${voisins[i - 1].id}"><small>Précédent</small>${esc(voisins[i - 1].titre)}</a>` : "<span></span>"}
       ${i < voisins.length - 1 ? `<a class="d" href="#/${voisins[i + 1].id}"><small>Suivant</small>${esc(voisins[i + 1].titre)}</a>` : ""}</nav></article>`;
     page.focus({ preventScroll: true });
+    pageOuverte = id;
     scrollTo(0, 0);
     figures(page, a);
     await simulateurs(page, a, s);
     marquerLu(id);
+    allerAncre();
     const lien = $(`#sommaire a[data-id="${id}"]`);
     if (lien) lien.classList.add("lu");
   } catch (err) {

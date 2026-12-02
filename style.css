@@ -208,3 +208,46 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .liste-sec a:hover b { color: var(--rouge-vif); }
 .liste-sec a.lu b::after { content: "lu"; font: 500 10px/1 var(--titre); letter-spacing: .14em; text-transform: uppercase; color: var(--texte-3); margin-left: 8px; vertical-align: 2px; }
 @media (max-width: 560px) { .liste-sec { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- tous les mods */
+.badge { display: inline-block; font: 500 10.5px/1 var(--titre); letter-spacing: .14em; text-transform: uppercase; padding: 4px 6px 3px; border-radius: 2px; vertical-align: 3px; margin-left: 8px; white-space: nowrap; border: 1px solid var(--trait-fort); color: var(--texte-2); }
+.badge.nos { color: var(--rouge-vif); border-color: rgba(227, 51, 58, .45); }
+.badge.ws { color: #8fc1ff; border-color: rgba(143, 193, 255, .4); }
+.badge.rp { color: var(--ambre); border-color: rgba(216, 162, 74, .45); }
+.badge.srv { color: var(--violet); border-color: rgba(167, 123, 224, .45); }
+.art li > .badge:first-child, .tab td .badge:first-child { margin-left: 0; }
+.art section.mod { scroll-margin-top: calc(var(--haut) + 12px); transition: background-color .6s; border-radius: 4px; }
+.art section.mod.cible { background: rgba(216, 162, 74, .06); }
+.art section.mod > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; }
+.mods-som { border: 1px solid var(--trait); background: var(--fond-2); border-radius: 4px; padding: 14px 18px 6px; margin: 8px 0 12px; }
+.mods-som p { font: 500 11.5px/1.2 var(--titre); letter-spacing: .16em; text-transform: uppercase; color: var(--texte-3); margin: 0 0 10px; }
+.mods-som ul { list-style: none; padding: 0; margin: 0; columns: 2 220px; column-gap: 24px; }
+.mods-som li { break-inside: avoid; margin: 0 0 6px; }
+.mods-som a, .tab.mods a { text-decoration: none; border-bottom: 1px solid var(--trait-fort); }
+.mods-som a:hover, .tab.mods a:hover { color: #fff; border-color: var(--ambre); }
+.art p.encours { font-size: 14px; color: var(--texte-3); font-style: italic; }
+.art p.aide { font-size: 14.5px; color: var(--texte-3); margin-top: -4px; }
+.art details.objets, .art details.pbos { border: 1px solid var(--trait); border-radius: 4px; margin: 0 0 8px; background: var(--fond-2); }
+.art details > summary { cursor: pointer; padding: 10px 14px; font: 500 13px/1.2 var(--titre); letter-spacing: .1em; text-transform: uppercase; color: var(--texte-2); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.art details > summary::-webkit-details-marker { display: none; }
+.art details > summary::after { content: "+"; color: var(--texte-3); }
+.art details[open] > summary::after { content: "–"; }
+.art details > summary b { color: var(--texte); font-weight: 500; margin-left: auto; }
+.art details[open] > summary { border-bottom: 1px solid var(--trait); }
+.art details > ul { list-style: none; margin: 0; padding: 10px 14px 6px; columns: 2 300px; column-gap: 28px; }
+.art details > ul li { break-inside: avoid; font-size: 15px; margin: 0 0 7px; line-height: 1.35; }
+.art details > ul li code { font-size: 12.5px; padding: 0 4px; margin-left: 4px; white-space: normal; word-break: break-all; }
+.art details.pbos > ul li small { color: var(--texte-3); margin-left: 6px; }
+.art .mod + .mod > h2 { margin-top: 64px; }
+
+.outil-mods input { width: 100%; font: 17px var(--corps); padding: 12px 14px; background: var(--fond-2); border: 1px solid var(--trait-fort); border-radius: 4px; color: var(--texte); }
+.outil-mods input:focus { outline: none; border-color: var(--ambre); }
+.om-etat { font-size: 14px; color: var(--texte-3); margin: 8px 0 6px !important; }
+.om-res { list-style: none; padding: 0 !important; margin: 0 !important; }
+.om-res li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 8px 2px; border-bottom: 1px solid var(--trait); margin: 0 !important; }
+.om-nom { color: var(--texte); }
+.om-classe { font: 13px var(--mono); color: #f0ddb6; background: var(--fond-3); border: 1px solid var(--trait); border-radius: 3px; padding: 2px 6px; cursor: copy; text-align: left; word-break: break-all; justify-self: start; }
+.om-classe.copie { border-color: var(--vert); color: var(--vert); }
+.om-classe.copie::after { content: " copié"; font-family: var(--corps); }
+.om-mod { font-size: 14.5px; color: var(--texte-2); text-decoration: none; border-bottom: 1px solid var(--trait-fort); justify-self: start; }
+@media (max-width: 640px) { .om-res li { grid-template-columns: 1fr; } }
