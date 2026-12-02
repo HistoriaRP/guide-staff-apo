@@ -176,6 +176,8 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .sim-cadre canvas { display: block; width: 100%; height: auto; touch-action: none; }
 .sim-barre { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--fond-2); border: 1px solid var(--trait-fort); border-top: 0; border-radius: 0 0 4px 4px; font-size: 14.5px; color: var(--texte-2); }
 .sim-barre .titre { font: 500 12px/1 var(--titre); letter-spacing: .18em; text-transform: uppercase; color: var(--ambre); }
+.sim-barre select { background: var(--fond-3); color: var(--texte); border: 1px solid var(--trait-fort); border-radius: 3px; padding: 4px 6px; font-size: 14px; margin-left: 4px; }
+.sim-journal { margin: 8px 2px 0; font-size: 13.5px; color: var(--texte-3); min-height: 1.2em; }
 .sim-btn { background: var(--fond-3); border: 1px solid var(--trait-fort); border-radius: 3px; padding: 6px 12px; cursor: pointer; font-size: 14px; color: var(--texte); }
 .sim-btn:hover { border-color: var(--texte-3); }
 .sim-btn.prim { background: var(--rouge); border-color: var(--rouge); color: #fff; }
