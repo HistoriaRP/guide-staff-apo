@@ -326,3 +326,16 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .tj-l img { width: 22px; height: 22px; flex: none; opacity: .85; }
 .tj-l span { flex: 1; min-width: 0; }
 .tj-l select { flex: none; max-width: 58%; padding: 4px 6px; }
+
+/* simulateur radio BDynamics (S16) */
+.rd-cadre { max-width: 760px; margin: 0 auto; }
+.rd-popup { position: absolute; inset: 0; pointer-events: none; }
+.rd-popup input { position: absolute; pointer-events: auto; box-sizing: border-box; background: transparent; border: 0; outline: 1px solid rgba(120,255,75,.35); color: #e8e8e8; font: 15px/1 Metron, "Roboto Condensed", sans-serif; padding: 0 8px; }
+.rd-autre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; color: var(--texte-2); padding: 6px 0; border-bottom: 1px solid var(--trait); }
+.rd-autre:last-child { border-bottom: 0; }
+.rd-autre b { min-width: 110px; color: var(--texte); font-weight: 500; }
+.rd-autre input[type=number] { width: 70px; }
+.rd-etat { margin-left: auto; font: 500 12px/1 var(--titre); letter-spacing: .08em; text-transform: uppercase; color: var(--ambre); }
+.rd-panneau { grid-template-columns: minmax(220px, 1fr) minmax(320px, 2fr); }
+.rd-radio { margin: 8px 0 0; font-size: 13px; color: var(--texte-3); }
+@media (max-width: 700px) { .rd-panneau { grid-template-columns: 1fr; } }
