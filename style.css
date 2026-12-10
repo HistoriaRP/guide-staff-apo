@@ -264,3 +264,52 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .om-mod { font-size: 14.5px; color: var(--texte-2); text-decoration: none; border-bottom: 1px solid var(--trait-fort); justify-self: start; }
 @media (max-width: 640px) { .om-res li { grid-template-columns: 1fr; } }
 .art section.mod .fiche dd { overflow-wrap: anywhere; }
+/* simulateur des clés du propriétaire (source/sims/proprietaire.js) */
+.prop-scene { display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr; min-height: 470px; background: radial-gradient(ellipse 90% 70% at 40% 20%, #1f2124, #0b0b0c 75%); font-size: 14px; }
+.prop-monde { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; align-content: start; }
+.prop-maison { background: rgba(255, 255, 255, .03); border: 1px solid var(--trait); border-radius: 3px; padding: 10px; }
+.prop-maison h4 { margin: 0 0 8px; font: 500 13px/1.2 var(--titre); letter-spacing: .12em; text-transform: uppercase; color: var(--texte); }
+.prop-maison h4 small { display: block; font: 400 11.5px/1.4 var(--corps); letter-spacing: 0; text-transform: none; color: var(--texte-3); }
+.prop-portes { display: flex; flex-wrap: wrap; gap: 8px; }
+.prop-porte, .prop-joueur { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 76px; padding: 8px 4px 6px; background: var(--fond-2); border: 1px solid var(--trait-fort); border-radius: 3px; cursor: pointer; color: var(--texte); font: inherit; }
+.prop-porte:hover, .prop-joueur:hover { border-color: var(--texte-3); }
+.prop-porte.vise, .prop-joueur.vise { border-color: var(--ambre); box-shadow: 0 0 0 1px var(--ambre) inset; }
+.prop-porte b, .prop-joueur b { font-size: 12.5px; font-weight: 600; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prop-porte i, .prop-joueur i { font: normal 11px/1.2 var(--corps); color: var(--texte-3); }
+.prop-porte .battant { width: 26px; height: 38px; border: 2px solid #8a7a62; border-bottom: 0; background: linear-gradient(#4b3f31, #3a3026); border-radius: 2px 2px 0 0; position: relative; transition: transform .2s; transform-origin: left center; }
+.prop-porte .battant::after { content: ""; position: absolute; right: 4px; top: 18px; width: 4px; height: 4px; border-radius: 50%; background: #c9b27d; }
+.prop-porte.ouverte .battant { transform: perspective(60px) rotateY(-55deg); }
+.prop-porte.verrou i { color: var(--rouge-vif); font-weight: 600; }
+.prop-porte.verrou .battant { border-color: var(--rouge); }
+.prop-joueur .tete { width: 22px; height: 22px; border-radius: 50%; background: #6f6a62; box-shadow: 0 16px 0 -4px #4a4741; margin-bottom: 14px; }
+.prop-joueur.moi .tete { background: var(--ambre); }
+.prop-proprio { margin: 8px 0 0; font-size: 12px; color: var(--vert); }
+.prop-proprio.libre { color: var(--texte-3); }
+.prop-registre { grid-column: 2; grid-row: 1 / span 2; padding: 12px 12px 14px; background: rgba(0, 0, 0, .45); border-left: 1px solid var(--trait); font-size: 12.5px; color: var(--texte-2); overflow: auto; max-height: 560px; }
+.prop-registre h4 { margin: 0 0 6px; font: 500 12px/1 var(--titre); letter-spacing: .16em; text-transform: uppercase; color: var(--ambre); }
+.prop-registre h5 { margin: 10px 0 4px; font: 600 11.5px/1 var(--corps); color: var(--texte-3); }
+.prop-registre table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.prop-registre th, .prop-registre td { padding: 2px 4px; border-bottom: 1px solid var(--trait); text-align: left; }
+.prop-registre th { color: var(--texte-3); font-weight: 500; }
+.prop-reg { padding: 4px 0; border-bottom: 1px solid var(--trait); word-break: break-all; }
+.prop-registre .vide, .prop-portesreg { margin: 0; color: var(--texte-3); }
+.prop-bas { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px; padding: 0 16px 16px; }
+.prop-chat { min-height: 130px; display: flex; flex-direction: column; justify-content: flex-end; font: 500 13px/1.45 "Roboto Condensed", var(--corps); color: #f2f2f2; text-shadow: 0 1px 2px #000; }
+.prop-chat p { margin: 0; padding: 1px 6px; background: rgba(0, 0, 0, .35); }
+.prop-hud { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.prop-vise { margin: 0 0 4px; font-size: 12px; color: var(--texte-3); text-align: center; }
+.prop-vise b { color: var(--texte-2); font-weight: 500; }
+.prop-act { position: relative; display: flex; align-items: center; gap: 8px; width: 280px; max-width: 100%; padding: 5px 12px; background: rgba(0, 0, 0, .55); border: 1px solid transparent; border-radius: 2px; cursor: pointer; color: #ddd; font: 500 14.5px/1.3 "Roboto Condensed", var(--corps); text-shadow: 0 1px 2px #000; overflow: hidden; }
+.prop-act.choisi { color: #fff; border-color: rgba(255, 255, 255, .35); }
+.prop-act kbd { min-width: 18px; padding: 1px 5px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 2px; font: 600 11px/1.3 var(--corps); color: #fff; }
+.prop-act .barre { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--ambre); }
+.prop-act.encours .barre { animation: prop-tenir .3s linear forwards; }
+@keyframes prop-tenir { to { width: 100%; } }
+.prop-rien { margin: 0; padding: 5px 12px; color: var(--texte-3); font-style: italic; }
+.prop-don { display: inline-flex; gap: 6px; align-items: center; }
+@media (max-width: 860px) {
+  .prop-scene { grid-template-columns: 1fr; }
+  .prop-registre { order: 3; grid-column: 1; grid-row: auto; border-left: 0; border-top: 1px solid var(--trait); max-height: none; }
+  .prop-monde { grid-template-columns: 1fr; }
+  .prop-bas { grid-template-columns: 1fr; }
+}
