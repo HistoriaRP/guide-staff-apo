@@ -313,3 +313,6 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
   .prop-monde { grid-template-columns: 1fr; }
   .prop-bas { grid-template-columns: 1fr; }
 }
+
+/* téléphone : un code long (chemin, texte du jeu) peut passer à la ligne, sinon la page déborde de l’écran */
+@media (max-width: 600px) { .art :not(pre) > code { white-space: normal; overflow-wrap: anywhere; } }
