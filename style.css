@@ -167,6 +167,7 @@ html.sim-ouverte { overflow: hidden; }
 .etat.valide { color: var(--vert); border: 1px solid rgba(76, 191, 120, .45); }
 .etat.banc { color: #8fc1ff; border: 1px solid rgba(143, 193, 255, .4); }
 .etat.construit { color: var(--ambre); border: 1px solid rgba(216, 162, 74, .45); }
+.etat.simule { color: #b9a8e6; border: 1px solid rgba(185, 168, 230, .4); }
 
 /* images */
 .art figure { margin: 26px 0; position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
