@@ -345,3 +345,18 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .rd-panneau { grid-template-columns: minmax(220px, 1fr) minmax(320px, 2fr); }
 .rd-radio { margin: 8px 0 0; font-size: 13px; color: var(--texte-3); }
 @media (max-width: 700px) { .rd-panneau { grid-template-columns: 1fr; } }
+
+/* téléphone (lot P1) : un tableau large défile dans sa boîte au lieu d'élargir la page ; étiquettes et listes déroulantes tiennent dans l'écran */
+@media (max-width: 600px) {
+  .art table { display: block; max-width: 100%; overflow-x: auto; }
+  .art .etat, .art .badge { white-space: normal; max-width: 100%; line-height: 1.25; }
+  .art select { max-width: 100%; }
+  .art label { max-width: 100%; }
+  .art h1, .art h2, .art h3, .art p, .art li { overflow-wrap: anywhere; }
+}
+
+/* tableaux écrits sans classe dans les pages (lot P1) : même rendu que .tab, sauf dans un simulateur */
+.art table:not([class]):not([data-sim] *) { width: 100%; border-collapse: collapse; margin: 6px 0 24px; font-size: 15.5px; }
+.art table:not([class]):not([data-sim] *) th { text-align: left; font: 500 11.5px/1.2 var(--titre); letter-spacing: .16em; text-transform: uppercase; color: var(--texte-3); padding: 8px 10px; border-bottom: 1px solid var(--trait-fort); }
+.art table:not([class]):not([data-sim] *) td { padding: 9px 10px; border-bottom: 1px solid var(--trait); vertical-align: top; color: #d6d3cd; }
+.art table:not([class]):not([data-sim] *) td:first-child { color: var(--texte); font-weight: 500; }
