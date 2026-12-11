@@ -83,6 +83,22 @@ button { font: inherit; color: inherit; }
 .sommaire li a.actif { color: var(--texte); background: var(--fond-3); border-left-color: var(--rouge); }
 .sommaire li a.lu::after { content: ""; flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--texte-3); margin-left: auto; align-self: center; opacity: .6; }
 .som-vide { color: var(--texte-3); padding: 0 10px; font-size: 15px; }
+.sim-agrandir { background: var(--fond-3); color: var(--texte); border: 1px solid var(--trait-fort); border-radius: 3px; padding: 5px 12px; font: 500 12px/1 var(--titre); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; margin-left: auto; }
+.sim-agrandir:hover { border-color: var(--ambre); color: var(--ambre); }
+.sim-agrandir.sur-cadre { position: absolute; right: 8px; bottom: 8px; z-index: 3; opacity: .85; }
+/* !important : bulles.js pose position:relative en ligne sur le simulateur */
+.sim.agrandi, body .art .sim.agrandi { position: fixed !important; inset: 0; z-index: 60; margin: 0; padding: 12px; background: #000; overflow: auto; display: flex; flex-direction: column; justify-content: safe center; }
+.sim.agrandi .sim-cadre, .sim.agrandi .sim-barre, .sim.agrandi .sim-choix { margin-left: auto; margin-right: auto; width: 100%; }
+.sim.agrandi .sim-cadre { flex: none; }
+.sim.agrandi .sim-barre, .sim.agrandi .sim-choix { max-width: var(--l-sim, none); }
+html.sim-ouverte { overflow: hidden; }
+.som-texte { border-top: 1px solid var(--fond-3); padding-top: 14px; }
+.som-texte li a { display: block; }
+.som-texte li a b { display: block; font-weight: 500; color: var(--texte); font-size: 14.5px; }
+.som-texte li a span { display: block; color: var(--texte-3); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+.som-texte mark { background: none; color: var(--ambre); font-weight: 500; }
+.art h2[id], .art h3[id] { scroll-margin-top: calc(var(--haut) + 12px); transition: color .6s; }
+.art h2.cible, .art h3.cible { color: var(--ambre); }
 .pastille { font: 500 10px/1 var(--titre); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--ambre); border: 1px solid rgba(216, 162, 74, .45); border-radius: 2px; padding: 3px 4px 2px; white-space: nowrap; }
 
 .page { margin-left: var(--som); padding: calc(var(--haut) + 40px) 40px 120px; min-height: 100vh; outline: none; }
@@ -360,3 +376,4 @@ canvas.img { display: block; width: 100%; height: auto; border-radius: 3px; back
 .art table:not([class]):not([data-sim] *) th { text-align: left; font: 500 11.5px/1.2 var(--titre); letter-spacing: .16em; text-transform: uppercase; color: var(--texte-3); padding: 8px 10px; border-bottom: 1px solid var(--trait-fort); }
 .art table:not([class]):not([data-sim] *) td { padding: 9px 10px; border-bottom: 1px solid var(--trait); vertical-align: top; color: #d6d3cd; }
 .art table:not([class]):not([data-sim] *) td:first-child { color: var(--texte); font-weight: 500; }
+@media (max-height: 499px) { .sim.agrandi { justify-content: flex-start; } .sim.agrandi .sim-cadre { order: -1; margin-bottom: 10px; } }

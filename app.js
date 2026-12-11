@@ -120,10 +120,15 @@ function famillesDe() {
     .filter((f) => f.sections.length);
 }
 
-function dessinerSommaire(filtre = "") {
+// minuscules sans accents : « teleport » trouve « Téléport »
+const plat = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const motsDe = (filtre) => plat(filtre).split(/\s+/).filter(Boolean);
+
+function dessinerSommaire(filtre = "", texte = "") {
   const nav = $("#sommaire");
-  const f = filtre.trim().toLowerCase();
-  const garde = (x) => !f || (x.titre + " " + x.resume + " " + x.mots).toLowerCase().includes(f);
+  const f = filtre.trim();
+  const mots = motsDe(f);
+  const garde = (x) => mots.every((m) => plat(x.titre + " " + x.resume + " " + x.mots).includes(m));
   let html = `<a class="som-accueil" href="#/">Accueil</a><a class="som-accueil som-jeux" href="#/mini-jeux">Mini-jeux à essayer</a>`;
   for (const fam of famillesDe()) {
     const sec = fam.sections.filter(garde);
@@ -132,9 +137,51 @@ function dessinerSommaire(filtre = "") {
     for (const x of sec) html += `<li><a href="#/${x.id}" data-id="${x.id}" class="${lus.has(x.id) ? "lu" : ""}">${esc(x.titre)}${x.sim ? '<i class="pastille" title="Simulateur">essai</i>' : ""}</a></li>`;
     html += `</ul></div>`;
   }
-  if (f && !html.includes("som-fam")) html += `<p class="som-vide">Rien ne correspond à « ${esc(filtre)} ».</p>`;
+  html += texte;
+  if (f && !html.includes("som-fam")) html += `<p class="som-vide">${texte === null ? "Recherche dans le texte…" : `Rien ne correspond à « ${esc(filtre)} ».`}</p>`;
   nav.innerHTML = html;
   surligner();
+}
+
+// Recherche dans le texte des pages : index par page (blocs [ancre, titre, texte], voir construire.mjs), chargé à la 1re recherche
+const indexTexte = new Map();
+async function chargerIndex() {
+  await Promise.all(S.sections.filter((x) => x.r && !indexTexte.has(x.id)).map(async (x) => {
+    const blocs = JSON.parse(dec.decode(await fichier(x.r)));
+    indexTexte.set(x.id, blocs.map(([ancre, titre, t]) => ({ ancre, titre, t, p: plat(titre + " \u0001 " + t) })));
+  }));
+}
+function extrait(t, mot) {
+  const p = plat(t);
+  const i = p.length === t.length ? p.indexOf(mot) : -1;
+  if (i < 0) return esc(t.slice(0, 110)) + (t.length > 110 ? "…" : "");
+  const d = Math.max(0, t.lastIndexOf(" ", Math.max(0, i - 45)) + 1), fin = Math.min(t.length, i + mot.length + 70);
+  return (d > 0 ? "…" : "") + esc(t.slice(d, i)) + "<mark>" + esc(t.slice(i, i + mot.length)) + "</mark>" + esc(t.slice(i + mot.length, fin)) + (fin < t.length ? "…" : "");
+}
+function resultatsTexte(filtre) {
+  const mots = motsDe(filtre);
+  const res = [];
+  for (const sec of S.sections) for (const b of indexTexte.get(sec.id) || []) {
+    if (!mots.every((m) => b.p.includes(m))) continue;
+    const dansTitre = mots.every((m) => plat(b.titre).includes(m));
+    res.push({ sec, b, rang: dansTitre ? 0 : 1 });
+  }
+  res.sort((x, y) => x.rang - y.rang);
+  if (!res.length) return "";
+  const MAX = 40;
+  return `<div class="som-fam som-texte"><p class="som-fam-t">Dans le texte · ${res.length}${res.length > MAX ? ` (les ${MAX} premiers)` : ""}</p><ul>${res.slice(0, MAX).map(({ sec, b }) => {
+    const ou = b.titre ? `${esc(sec.titre)} › ${esc(b.titre)}` : esc(sec.titre);
+    const lieu = plat(b.titre).includes(mots[0]) || !b.t ? "" : `<span>${extrait(b.t, mots[0])}</span>`;
+    return `<li><a href="#/${sec.id}${b.ancre ? "~" + encodeURIComponent(b.ancre) : ""}"><b>${ou}</b>${lieu}</a></li>`;
+  }).join("")}</ul></div>`;
+}
+let tourRecherche = 0;
+async function chercher(filtre) {
+  const tour = ++tourRecherche;
+  if (plat(filtre.trim()).length < 3) return dessinerSommaire(filtre);
+  dessinerSommaire(filtre, null);
+  try { await chargerIndex(); } catch { /* index illisible : la recherche reste sur les titres */ }
+  if (tour === tourRecherche) dessinerSommaire(filtre, resultatsTexte(filtre));
 }
 
 const hashId = () => location.hash.replace(/^#\/?/, "").split("~")[0];
@@ -148,8 +195,11 @@ function surligner() {
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+let minuterieRecherche = 0;
 $("#cherche").addEventListener("input", (e) => {
-  dessinerSommaire(e.target.value);
+  clearTimeout(minuterieRecherche);
+  dessinerSommaire(e.target.value, plat(e.target.value.trim()).length < 3 ? "" : null);
+  minuterieRecherche = setTimeout(() => chercher(e.target.value), 220);
   if (e.target.value && !$("#sommaire").classList.contains("ouvert") && innerWidth < 900) basculerMenu(true);
 });
 function basculerMenu(ouvrir) {
@@ -348,6 +398,54 @@ async function chargerPolices() {
 }
 
 // ---------------------------------------------------------------- simulateurs
+// Bouton « Agrandir » commun : le simulateur occupe tout l'écran (plein écran du navigateur, paysage sur téléphone ;
+// sans plein écran, sur iPhone, il couvre la page), l'écran du jeu calé sur la hauteur restante.
+function agrandissable(el) {
+  const cadre = el.querySelector(".sim-cadre"), cv = cadre?.querySelector("canvas");
+  if (!cv || el.querySelector(".sim-agrandir")) return;
+  const btn = document.createElement("button");
+  btn.className = "sim-agrandir sim-btn";
+  btn.type = "button";
+  const etiquette = (oui) => { btn.textContent = btn.dataset.aideNom = oui ? "Réduire" : "Agrandir"; btn.dataset.aide = oui ? "Revient à la page (touche Échap aussi)." : "Ouvre le simulateur en plein écran : l'écran du jeu à sa vraie taille sur un PC ; sur téléphone, tourne-le en paysage. Rien à voir avec le jeu lui-même."; };
+  etiquette(false);
+  const barre = el.querySelector(".sim-barre");
+  if (barre) barre.appendChild(btn); else { btn.classList.add("sur-cadre"); cadre.appendChild(btn); }
+  const caler = () => {
+    if (!el.classList.contains("agrandi")) { cadre.style.width = ""; el.style.removeProperty("--l-sim"); return; }
+    // deux passes : la barre de commandes change de hauteur quand sa largeur suit celle de l'écran du jeu
+    for (let passe = 0; passe < 2; passe++) {
+      let autour = 24;
+      // écran bas (téléphone en paysage) : l'écran du jeu prend toute la hauteur, les commandes passent dessous (CSS order)
+      if (innerHeight >= 500) for (const c of el.children) if (c !== cadre && !c.hidden && getComputedStyle(c).position !== "absolute") autour += c.offsetHeight + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom);
+      const w = Math.max(280, Math.min(el.clientWidth - 24, (innerHeight - autour - 8) * (cv.width / cv.height)));
+      cadre.style.width = w + "px";
+      el.style.setProperty("--l-sim", w + "px");
+    }
+  };
+  const fermer = () => { el.classList.remove("agrandi"); document.documentElement.classList.remove("sim-ouverte"); etiquette(false); caler(); };
+  btn.addEventListener("click", async () => {
+    if (el.classList.contains("agrandi")) {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return fermer();
+    }
+    el.classList.add("agrandi");
+    document.documentElement.classList.add("sim-ouverte");
+    etiquette(true);
+    try { await el.requestFullscreen?.({ navigationUI: "hide" }); await screen.orientation?.lock?.("landscape"); } catch { /* pas de plein écran (iPhone) ou pas de verrou : la page couverte suffit */ }
+    caler();
+  });
+  const plein = () => { if (!document.fullscreenElement && el.classList.contains("agrandi")) fermer(); else caler(); };
+  const echap = (e) => { if (e.key === "Escape" && el.classList.contains("agrandi")) fermer(); };
+  document.addEventListener("fullscreenchange", plein);
+  addEventListener("resize", caler);
+  addEventListener("keydown", echap);
+  arretSim.push(() => {
+    if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {});
+    fermer();
+    document.removeEventListener("fullscreenchange", plein); removeEventListener("resize", caler); removeEventListener("keydown", echap);
+  });
+}
+
 async function simulateurs(racine, a, s) {
   const libs = new Map();
   const charger = async (nom) => {
@@ -376,6 +474,7 @@ async function simulateurs(racine, a, s) {
         auDemontage: (f) => arretSim.push(f),
       };
       await mod.default(el, api);
+      agrandissable(el);
     } catch (err) {
       el.innerHTML = `<p class="erreur">Simulateur indisponible : ${esc(err.message)}</p>`;
     }
@@ -384,6 +483,11 @@ async function simulateurs(racine, a, s) {
 
 // ---------------------------------------------------------------- lancement
 (async () => {
+  // banc local du relais (navigateur.mjs) : session en clair tirée de RELAIS\, jamais publiée ; sans effet sur le vrai site
+  if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /[?&]banc\b/.test(location.search)) {
+    const r = await fetch("_banc/RELAIS/banc_session.json", { cache: "no-store" });
+    if (r.ok) return demarrer(await r.json());
+  }
   const ident = store.get("s", "rq_i") || store.get("l", "rq_i");
   if (!ident) return montrerEntree();
   try {
